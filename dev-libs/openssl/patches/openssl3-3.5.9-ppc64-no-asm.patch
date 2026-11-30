@@ -1,0 +1,35 @@
+The test uses the capabilities of the processor, which only the assembly
+code keeps track of.
+
+--- a/test/chacha_internal_test.c
++++ b/test/chacha_internal_test.c
+@@ -16,7 +16,8 @@
+ #include <openssl/opensslconf.h>
+ #include "testutil.h"
+ #include "crypto/chacha.h"
+-#if defined(__powerpc64__) && !defined(OPENSSL_SYS_AIX) && !defined(OPENSSL_SYS_MACOSX)
++#if defined(__powerpc64__) && !defined(OPENSSL_SYS_AIX) \
++    && !defined(OPENSSL_SYS_MACOSX) && !defined(OPENSSL_NO_ASM)
+ #include "crypto/ppc_arch.h"
+ #endif
+ 
+@@ -182,7 +183,8 @@
+     return 1;
+ }
+ 
+-#if defined(__powerpc64__) && !defined(OPENSSL_SYS_AIX) && !defined(OPENSSL_SYS_MACOSX)
++#if defined(__powerpc64__) && !defined(OPENSSL_SYS_AIX) \
++    && !defined(OPENSSL_SYS_MACOSX) && !defined(OPENSSL_NO_ASM)
+ /*
+  * Test that ChaCha20_ctr32_vsx_8x (the POWER10 8-block path, triggered for
+  * buffers > 255 bytes) preserves callee-saved FPRs f14-f25 as required by
+@@ -261,7 +263,8 @@
+ #endif
+ 
+     ADD_ALL_TESTS(test_cha_cha_internal, sizeof(ref));
+-#if defined(__powerpc64__) && !defined(OPENSSL_SYS_AIX) && !defined(OPENSSL_SYS_MACOSX)
++#if defined(__powerpc64__) && !defined(OPENSSL_SYS_AIX) \
++    && !defined(OPENSSL_SYS_MACOSX) && !defined(OPENSSL_NO_ASM)
+     /* Only run the ABI test when the POWER10 8x path is available */
+     if (OPENSSL_ppccap_P & PPC_BRD31)
+         ADD_TEST(test_chacha20_p10_fpr_abi);
