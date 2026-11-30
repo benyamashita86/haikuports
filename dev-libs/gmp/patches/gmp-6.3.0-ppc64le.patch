@@ -1,0 +1,20 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -1281,7 +1281,7 @@
+ 	    cyclecounter_size_mode64=0
+ 	    any_mode64_testlist="sizeof-long-8"
+ 	    ;;
+-	  *-*-linux* | *-*-*bsd*)
++	  *-*-linux* | *-*-*bsd* | *-*-haiku*)
+ 	    # On GNU/Linux, assume the processor is in 64-bit mode.  Some
+ 	    # environments have a gcc that is always in 64-bit mode, while
+ 	    # others require -m64, hence the use of cflags_maybe.  The
+@@ -3813,7 +3813,7 @@
+             *)           GMP_INCLUDE_MPN(powerpc32/aix.m4) ;;
+           esac
+           ;;
+-        *-*-linux* | *-*-*bsd*)
++        *-*-linux* | *-*-*bsd* | *-*-haiku*)
+ 	  case $ABI in
+ 	    mode64)      GMP_INCLUDE_MPN(powerpc64/elf.m4) ;;
+ 	    mode32 | 32) GMP_INCLUDE_MPN(powerpc32/elf.m4) ;;
