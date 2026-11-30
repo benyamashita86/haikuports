@@ -67,6 +67,9 @@ TEST_REQUIRES="
 
 BUILD()
 {
+	# bootstrap insists on a git checkout, which the source is not when it
+	# comes out of a source package
+	mkdir -p .git
 	./bootstrap
 	runConfigure ./configure
 	make $jobArgs
