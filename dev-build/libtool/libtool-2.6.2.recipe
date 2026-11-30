@@ -72,6 +72,9 @@ BUILD()
 		# bootstrap copies back the file from the system over the current ones.
 		# But we must run it, because libtool is shipped with old aclocal-1.15
 		# files and we have only a newer aclocal. So just restore the file.
+	# The files that come with the sources ask for the version of automake
+	# they were made with, which is not necessarily the one at hand.
+	ACLOCAL=aclocal AUTOMAKE=automake AUTOCONF=autoconf AUTOHEADER=autoheader \
 	SED='sed' NM='nm' LD=ld runConfigure ./configure \
 		--with-gnu-ld \
 		--disable-static
